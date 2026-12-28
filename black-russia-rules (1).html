@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLACK RUSSIA — Общие правила серверов</title><style>
+:root{
+  --bg:#0e1117; --bg2:#141925; --card:#1a2130; --card2:#1f2836;
+  --line:#2a3446; --txt:#dfe6f2; --mut:#8fa0bd; --acc:#e8b73a;
+  --acc2:#f5d97e; --red:#e05a4e; --red2:#b03a30; --grn:#6fbf73; --blu:#5b9bd5; --vio:#a07bd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .rv{opacity:1 !important;transform:none !important}}
+body{background:var(--bg);color:var(--txt);font-family:"PT Sans",Arial,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+/* header */
+header.hero{background:linear-gradient(160deg,#10141d 0%,#1b1410 55%,#241a08 100%);border-bottom:3px solid var(--acc);padding:56px 0 40px}
+.kicker{color:var(--acc);letter-spacing:.22em;text-transform:uppercase;font-size:13px;font-weight:700}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:10px 0 14px;color:#fff}
+h1 .gr{color:var(--acc)}
+.sub{color:var(--mut);max-width:640px}
+.hero-meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--mut);background:rgba(255,255,255,.03)}
+.chip b{color:var(--txt)}
+/* nav */
+nav.sticky{position:sticky;top:0;z-index:50;background:rgba(14,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--txt);border-color:var(--line);background:var(--card)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.search{margin-left:auto;display:flex;gap:8px;align-items:center}
+.search input{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px 12px;font-size:14px;width:220px;max-width:48vw}
+.search .cnt{color:var(--acc);font-size:13px;min-width:44px;text-align:right}
+/* sections */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-num{color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.1em}
+h2{font-size:clamp(22px,3.4vw,30px);color:#fff}
+.sec-desc{color:var(--mut);margin:4px 0 20px;max-width:720px}
+/* rules */
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;transition:transform .18s ease,border-color .18s ease}
+.rule:hover{transform:translateY(-2px);border-left-color:var(--acc)}
+.rule-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rn{font-weight:700;color:var(--acc2);font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.rn a{color:inherit;text-decoration:none}
+.rt{flex:1 1 260px;min-width:240px}
+.pun{flex:0 0 auto;max-width:100%;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-mute{background:rgba(232,183,58,.14);color:var(--acc2);border:1px solid rgba(232,183,58,.4)}
+.p-jail{background:rgba(91,155,213,.14);color:#9ecbf0;border:1px solid rgba(91,155,213,.45)}
+.p-warn{background:rgba(240,200,90,.16);color:#f0d68a;border:1px solid rgba(240,200,90,.45)}
+.p-ban{background:rgba(224,90,78,.16);color:#f0938a;border:1px solid rgba(224,90,78,.45)}
+.p-perm{background:rgba(176,58,48,.3);color:#ffb3aa;border:1px solid rgba(224,90,78,.6)}
+.p-kick{background:rgba(143,160,189,.14);color:#b9c6dd;border:1px solid rgba(143,160,189,.4)}
+.p-other{background:rgba(160,123,214,.15);color:#cbb0ea;border:1px solid rgba(160,123,214,.45)}
+.blocks{margin-top:10px;display:grid;gap:8px}
+.blk{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px;color:var(--mut)}
+.blk .lbl{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.lbl.prim{color:#7fb3e0}.lbl.primr{color:#7fd0a8}.lbl.exc{color:#e0a5d6}.lbl.exmp{color:#c9b98a}
+/* terms */
+.termgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .18s}
+.term:hover{border-color:var(--acc)}
+.term h3{font-size:15.5px;color:var(--acc2);margin-bottom:4px}
+.term p{color:var(--mut);font-size:14.5px}
+.term .tnote{margin-top:8px;font-size:13.5px;color:#9aa8c4;border-top:1px dashed var(--line);padding-top:8px}
+/* updates */
+.upd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.upd h3{color:var(--acc2);font-size:15.5px;margin-bottom:6px}
+.upd ul{margin:6px 0 0 20px;color:var(--mut);font-size:14.5px}
+/* missing */
+.missing{color:var(--mut);font-size:14px;background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin-top:10px}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer a{color:var(--acc)}
+.hidden{display:none !important}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.on{opacity:1;transform:none}
+@media (max-width:640px){
+  .search{margin-left:0;width:100%}
+  .search input{flex:1;width:auto;max-width:none}
+  .pun{white-space:normal}
+}
+
+.p-duty{background:rgba(111,191,115,.14);color:#a3d9a6;border:1px solid rgba(111,191,115,.45)}
+.p-ok{background:rgba(91,155,213,.14);color:#9ecbf0;border:1px solid rgba(91,155,213,.45)}
+.admin-sub{color:var(--acc2);font-size:19px;margin:26px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.admin-sub:first-of-type{margin-top:18px}
+.admin-hist{margin-top:26px;color:var(--acc2);font-size:17px;border-top:1px dashed var(--line);padding-top:14px}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Black Russia &middot; CRMP Android</div>
+  <h1>Общие правила <span class="gr">серверов</span></h1>
+  <p class="sub">Полный свод актуальных правил проекта: общие положения, терминология, правила игрового процесса, чатов и игровых аккаунтов. Сайтец собран по официальной теме форума и обновляется вместе с ней — последний релиз правил от 13.11.2026.</p>
+  <div class="hero-meta">
+    <span class="chip">Редакция: <b>13.11.2026</b></span>
+    <span class="chip">Пунктов: <b>92</b></span>
+    <span class="chip">Источник: <b>forum.blackrussia.online</b></span>
+  </div>
+</div></header>
+
+<nav class="sticky"><div class="wrap"><div class="navrow"><a href="#s1">Общая информация</a><a href="#terms">Терминология</a><a href="#s2">Игровой процесс</a><a href="#s3">Игровые чаты</a><a href="#s4">Аккаунты</a><a href="#admin">Администрация</a><a href="#updates">История изменений</a><div class="search"><input id="q" type="search" placeholder="Поиск по правилам…" aria-label="Поиск по правилам"><span class="cnt" id="cnt"></span></div></div></div></nav>
+<section id="s1"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 1</span><h2>Общая информация — основное положение</h2></div><p class="sec-desc">Ключевые положения проекта: что такое BLACK RUSSIA, как правила вступают в силу и на кого распространяются.</p><article class="rule rv" id="r-1-01"><div class="rule-top">
+<span class="rn"><a href="#r-1-01">1.01</a></span>
+<div class="rt">BLACK RUSSIA — это многопользовательский проект для мобильных устройств на платформах "Android" и "iOS", в котором каждый игрок может выбрать подходящую себе роль и наслаждаться игровым процессом вместе с тысячами других игроков. Наша основная цель — это создание максимально комфортных игровых условий для всех пользователей.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+</article>
+<article class="rule rv" id="r-1-02"><div class="rule-top">
+<span class="rn"><a href="#r-1-02">1.02</a></span>
+<div class="rt">Вы автоматически соглашаетесь со всеми установленными правилами и обязуетесь их соблюдать в полной мере при регистрации своего игрового аккаунта на любом из серверов проекта.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+</article>
+<article class="rule rv" id="r-1-03"><div class="rule-top">
+<span class="rn"><a href="#r-1-03">1.03</a></span>
+<div class="rt">Правила действуют на всех игроков, независимо от их игрового статуса на проекте.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> медийные личности проекта (для них составлен внутренний неразглашаемый регламент, который содержит в себе определенные штрафные и дисциплинарные санкции).</div>
+</div>
+</article>
+<article class="rule rv" id="r-1-04"><div class="rule-top">
+<span class="rn"><a href="#r-1-04">1.04</a></span>
+<div class="rt">Общие правила серверов могут подвергаться изменениям или корректировкам от ответственного лица. Подобные действия извещаются под темой в виде сообщения.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+</article></div></section>
+<section id="terms"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 1.1</span><h2>Терминология</h2></div><p class="sec-desc">Какие меры наказания существуют и что они означают.</p><div class="term rv"><h3>Устное замечание</h3><p>устное замечание / предупреждение со стороны администратора, чтобы игрок обратил на это внимание и начал исправлять допущенную ошибку.</p></div>
+<div class="term rv"><h3>Kick</h3><p>отключение игрока от сервера.</p></div>
+<div class="term rv"><h3>Mute</h3><p>блокировка доступа к использованию текстового чата.</p></div>
+<div class="term rv"><h3>Voice mute</h3><p>блокировка доступа к использованию голосового чата.</p></div>
+<div class="term rv"><h3>Jail</h3><p>изоляция игрока в специально отведенном месте.</p></div>
+<div class="term rv"><h3>Warn</h3><p>предупреждение игроку, которое накладывает определенные временные ограничения.</p><div class="tnote"><b>Примечание:</b> при получении предупреждения игрок автоматически увольняется из фракции, если он в ней состоял, а также накладывается временное ограничение на вступление во все фракции сроком на 10 дней. По истечению 10 дней игрок может вступить во фракцию, но предупреждение остается. При накоплении 3 предупреждений аккаунт автоматически блокируется сроком на 10 дней.</div></div>
+<div class="term rv"><h3>Ban</h3><p>блокировка игрового аккаунта.</p></div>
+<div class="term rv"><h3>PermBan</h3><p>бессрочная блокировка игрового аккаунта (навсегда).</p></div>
+<div class="term rv"><h3>Report Mute</h3><p>блокировка использования функции подачи жалоб и вопросов (/report).</p></div>
+<div class="term rv"><h3>Обнуление аккаунта</h3><p>сброс всего имущества игрока.</p><div class="tnote"><b>Примечание:</b> удаление всех денежных средств, номера телефона, скина персонажа, транспорта (включая номерные знаки), недвижимости, транспортной или строительной компании, бизнеса, АЗС, расформирование семьи, полная очистка инвентаря.</div></div>
+<div class="term rv"><h3>Зона повышенной криминальной активности (DM зона)</h3><p>территория, на которой регулярно, ежедневно происходят массовые перестрелки между игроками (например, магазин 24/7 при въезде в Арзамас).</p></div>
+<div class="term rv"><h3>Махинации</h3><p>грубые нарушения одного или нескольких правил проекта, повлёкшие за собой наказание игрока.</p><div class="tnote"><b>Примечание:</b> под грубыми нарушениями понимаются действия игрока, за которые предусмотрена как временная, так и перманентная блокировка аккаунта. Пример: игрок приобретает игровую валюту на одном аккаунте и передаёт её на другой свой аккаунт (например, через багажник автомобиля), тем самым нарушая несколько правил проекта, что приводит к блокировке за махинации.</div></div>
+<div class="term rv"><h3>Чёрный список проекта (ЧСП)</h3><p>перечень игроков, которым запрещён доступ ко всем ресурсам проекта, за исключением игровых бесед, а также официального форума и Discord серверов.</p></div><div class="missing">В актуальной версии правил отсутствуют пункты с номерами 2.06, 2.14, 2.17, 2.29, 2.34–2.36, 2.41, 2.44, 2.46, 2.49, 2.51, 3.01, 3.07, 3.09, 3.13, 3.15, 3.17, 4.12, 4.13 — они были удалены или объединены при глобальной ревизии правил.</div></div></section>
+<section id="s2"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 2</span><h2>Правила игрового процесса</h2></div><p class="sec-desc">Основной массив запретов: отыгровка ролей, обманы, паркуры и баги, читерство, экономика и семейные активности.</p><article class="rule rv" id="r-2-01"><div class="rule-top">
+<span class="rn"><a href="#r-2-01">2.01</a></span>
+<div class="rt">Запрещено поведение, нарушающее нормы Role Play процессов.</div>
+<span class="pun p-jail">Jail 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> ездить на крышах транспортных средств, целенаправленная помеха в проведении различных собеседований и так далее.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-02"><div class="rule-top">
+<span class="rn"><a href="#r-2-02">2.02</a></span>
+<div class="rt">Запрещено целенаправленно уходить от RP (Role Play) процесса всеми различными способами.</div>
+<span class="pun p-warn">Jail 30 минут / Warn</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> выходить из игры для избежания смерти, полное игнорирование отыгровок другого игрока, которые так или иначе могут коснуться Вашего персонажа, уходить в интерьер или зеленую зону во время перестрелки с целью избежать смерти или уйти от RP процесса.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> запрещено выходить из игры, уходить в AFK или намеренно провоцировать смерть своего персонажа с целью избежать задержания, ареста или тюремного заключения. Обычная погоня и попытка скрыться игровыми способами не считаются уходом от RP процесса. | Warn / При повторном нарушении — Ban 3 дня</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-03"><div class="rule-top">
+<span class="rn"><a href="#r-2-03">2.03</a></span>
+<div class="rt">Запрещён NonRP Drive — вождение любого транспортного средства в невозможных для него условиях, а также вождение в неправдоподобной манере.</div>
+<span class="pun p-jail">Jail 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> намеренное создание аварийных ситуаций при передвижении. Передвижение по полям на любом транспорте, за исключением кроссовых мотоциклов и внедорожников.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> передвижение по полям на начальном скутере не запрещено.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-04"><div class="rule-top">
+<span class="rn"><a href="#r-2-04">2.04</a></span>
+<div class="rt">Запрещены действия, создающие существенные помехи для других игроков или препятствующие игровому процессу.</div>
+<span class="pun p-ban">Ban 3 дня (по согласованию с ГА, ЗГА)</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> перекрытие транспортными средствами зоны сражения или прохода к ней, в результате которого другие игроки не имеют возможности попасть в зону.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> использование транспортных средств в качестве преграды, укрытия или защиты не запрещено, при условии, что такие действия не приводят к фактической невозможности или существенному затруднению доступа других игроков к зоне сражения.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> указанный пример не является единственным. Данный пункт правил может быть применен и за другие действия, создающие существенные помехи игровому процессу.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-05"><div class="rule-top">
+<span class="rn"><a href="#r-2-05">2.05</a></span>
+<div class="rt">Запрещены любые OOC-обманы и их попытки, а также любые IC-обманы с нарушением Role Play правил и логики.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> после IC договорённости получить денежные средства и сразу же выйти из игры с целью обмана игрока, или же, договорившись через OOC-чат (/n), точно так же получить денежные средства и сразу же выйти из игры, и аналогичные ситуации с игровыми ценностями.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> разблокировка игрового аккаунта нарушителя будет возможна только в случае возврата полной суммы причинённого ущерба либо непосредственно самого имущества, которое было украдено. Способ возврата определяется обманутой стороной. Возврат имущества осуществляется без моральной компенсации.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> перманентная блокировка выдаётся только по факту совершённого обмана. В случае попытки обмана, если он не был завершён и пострадавшая сторона не понесла ущерба, выдаётся временная блокировка.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-07"><div class="rule-top">
+<span class="rn"><a href="#r-2-07">2.07</a></span>
+<div class="rt">Запрещено нахождение в AFK без включенного ESC, создающее помеху другим игрокам.</div>
+<span class="pun p-kick">Kick</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> созданием помехи считается уход в AFK на дороге, в дверном проёме, у метки вызова транспорта и т.п.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-08"><div class="rule-top">
+<span class="rn"><a href="#r-2-08">2.08</a></span>
+<div class="rt">Запрещена любая форма аморальных действий сексуального характера в сторону игроков.</div>
+<span class="pun p-warn">Jail 30 минут / Warn</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> обоюдное согласие обеих сторон.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-09"><div class="rule-top">
+<span class="rn"><a href="#r-2-09">2.09</a></span>
+<div class="rt">Запрещено сливать склад фракции / семьи путем взятия большого количества ресурсов или превышая допустимый лимит, установленный лидером.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> в описании семьи должны быть указаны условия взаимодействия со складом. Если лидер семьи предоставил неограниченный доступ к складу и забыл снять его, администрация не несет ответственности за возможные последствия. Жалобы по данному пункту правил принимаются только от лидера семьи.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> исключение всех или части игроков из состава семьи без ведома лидера также считается сливом.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-10"><div class="rule-top">
+<span class="rn"><a href="#r-2-10">2.10</a></span>
+<div class="rt">Запрещено в любой форме обманывать в /do, даже если это в дальнейшем негативно скажется на Вашем игровом персонаже.</div>
+<span class="pun p-warn">Jail 30 минут / Warn</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-11"><div class="rule-top">
+<span class="rn"><a href="#r-2-11">2.11</a></span>
+<div class="rt">Запрещено использование рабочего или фракционного транспорта в личных целях.</div>
+<span class="pun p-jail">Jail 30 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-12"><div class="rule-top">
+<span class="rn"><a href="#r-2-12">2.12</a></span>
+<div class="rt">Запрещена помеха в работе блогеров, стримеров (медиа лиц), которые находятся на официальном сотрудничестве с проектом.</div>
+<span class="pun p-ban">Ban 7 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> спам в чат оскорблениями и провокационными сообщениями, мешая работе блогера в проведении трансляции и взаимодействии с аудиторией.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> игрок умышленно убивает стримера в игре, создавая помеху в процессе стрима.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-13"><div class="rule-top">
+<span class="rn"><a href="#r-2-13">2.13</a></span>
+<div class="rt">Запрещен DB (DriveBy) — намеренное убийство / нанесение урона без веской IC причины на любом виде транспорта.</div>
+<span class="pun p-jail">Jail 60 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> разрешается на территории проведения мероприятия по захвату упавшего семейного контейнера.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-15"><div class="rule-top">
+<span class="rn"><a href="#r-2-15">2.15</a></span>
+<div class="rt">Запрещен TK (Team Kill) — убийство члена своей или союзной фракции, организации без наличия какой-либо IC причины.</div>
+<span class="pun p-warn">Jail 60 минут / Warn (за два и более убийства)</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-16"><div class="rule-top">
+<span class="rn"><a href="#r-2-16">2.16</a></span>
+<div class="rt">Запрещен SK (Spawn Kill) — убийство или нанесение урона на титульной территории любой фракции / организации, на месте появления игрока, а также на выходе из закрытых интерьеров и около них.</div>
+<span class="pun p-warn">Jail 60 минут / Warn (за два и более убийства)</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-18"><div class="rule-top">
+<span class="rn"><a href="#r-2-18">2.18</a></span>
+<div class="rt">Запрещён MG (MetaGaming) — использование OOC-информации, которую ваш персонаж никак не мог получить в IC-процессе.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> за однократное использование знаков «?» или «!», «))», а также отдельных слов (например, «скин», «донат», «вирты» и др.) в IC-чате, наказание не применяется.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-19"><div class="rule-top">
+<span class="rn"><a href="#r-2-19">2.19</a></span>
+<div class="rt">Запрещён DM (DeathMatch) — убийство или нанесение урона без веской IC-причины.</div>
+<span class="pun p-jail">Jail 90 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> разрешено нанесение урона в целях защиты или при конфликте между игроками, обязательно иметь видеодоказательства в случае наказания администрацией.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> запрещен DM или умышленный таран игроков с целью создания им препятствий, выполняющих системную работу (например, дальнобойщик, водитель автобуса, водолаз). | Ban 3 дня</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> конфликт между игроками в игровом процессе, территории криминальных организаций, согласованные дуэли между игроками (если они не создают помеху другим игрокам), зона повышенной криминальной активности. На территориях повышенной криминальной активности допускается DM без IC-причины, однако: запрещено создавать помехи игрокам, не вовлечённым в конфликт; запрещён целенаправленный урон случайным игрокам (в том числе проезжающим мимо); администрация оставляет за собой право вводить дополнительные ограничения или полностью приостанавливать действие зоны при поступлении массовых жалоб или выявлении злоупотреблений.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-20"><div class="rule-top">
+<span class="rn"><a href="#r-2-20">2.20</a></span>
+<div class="rt">Запрещен Mass DM (Mass DeathMatch) — убийство или нанесение урона без веской IC причины трем игрокам и более.</div>
+<span class="pun p-ban">Warn / Ban 3–7 дней</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-21"><div class="rule-top">
+<span class="rn"><a href="#r-2-21">2.21</a></span>
+<div class="rt">Запрещено пытаться обходить игровую систему или использовать любые баги сервера.</div>
+<span class="pun p-perm">Warn / Ban 15–30 дней / PermBan (по согласованию с ГА, ЗГА, руководством тех. специалистов)</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> под игровой системой подразумеваются функции и возможности, которые реализованы в игре для взаимодействия между игроками, а также взаимодействия игроков с функциями, у которых есть свое конкретное предназначение. Пример: аптечка предназначена для пополнения уровня здоровья, доступна всем игрокам по фиксированной цене в любом магазине, но она не предназначена для перепродажи по завышенной цене для передачи виртуальной валюты между игроками; аксессуары предназначены для украшения внешнего вида персонажа, не предназначены для передачи виртуальной валюты между игроками; банк и личные счета, система трейда предназначены для передачи денежных средств между игроками; транспортное средство предназначено для передвижения игроков, не предназначено для передачи денег тем или иным способом, включая обмен с завышенными доплатами.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> в зависимости от степени нарушения администратор может ограничиться выдачей предупреждения (warn) без применения блокировки. Каждая ситуация рассматривается индивидуально. При принятии решения администратор должен опираться на правила проекта и имеющиеся доказательства.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-22"><div class="rule-top">
+<span class="rn"><a href="#r-2-22">2.22</a></span>
+<div class="rt">Запрещено хранить / использовать / распространять стороннее программное обеспечение или иные средства, позволяющие получить преимущество над другими игроками, включая макросы (в том числе с эмуляторов).</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> запрещено внесение любых изменений в оригинальные файлы игры.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> разрешено изменение шрифта, его размера и длины чата (кол-во строк). Исключение: блокировка за включённый счётчик FPS не выдаётся.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-23"><div class="rule-top">
+<span class="rn"><a href="#r-2-23">2.23</a></span>
+<div class="rt">Запрещено скрывать от администрации ошибки игровых систем, а также распространять их игрокам.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> игрок, зная об ошибке, дающей преимущество, при обращении администрации вводит её в заблуждение, чтобы сохранить ошибку в тайне.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-24"><div class="rule-top">
+<span class="rn"><a href="#r-2-24">2.24</a></span>
+<div class="rt">Запрещено скрывать от администрации нарушителей или злоумышленников.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan + ЧС проекта</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-25"><div class="rule-top">
+<span class="rn"><a href="#r-2-25">2.25</a></span>
+<div class="rt">Запрещены попытки или действия, которые могут навредить репутации проекта.</div>
+<span class="pun p-perm">PermBan + ЧС проекта</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-26"><div class="rule-top">
+<span class="rn"><a href="#r-2-26">2.26</a></span>
+<div class="rt">Запрещено намеренно наносить вред ресурсам проекта (игровые серверы, форум, официальные Discord-серверы и так далее).</div>
+<span class="pun p-perm">PermBan + ЧС проекта</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-27"><div class="rule-top">
+<span class="rn"><a href="#r-2-27">2.27</a></span>
+<div class="rt">Запрещено распространение информации и материалов, непосредственно связанных с деятельностью администрации проекта, которые могут повлиять на работу и систему администрации.</div>
+<span class="pun p-perm">PermBan + ЧС проекта</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> публикация внутренней переписки администрации, использование и распространение внутренней информации, распространение видеозаписей, а также другие аналогичные действия.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-28"><div class="rule-top">
+<span class="rn"><a href="#r-2-28">2.28</a></span>
+<div class="rt">Запрещена покупка/продажа внутриигровой валюты за реальные деньги в любом виде.</div>
+<span class="pun p-perm">PermBan с обнулением аккаунта + ЧС проекта</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> любые попытки купить или продать внутриигровую валюту, интересоваться этим у других игроков или обсуждать это — наказуемо.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> нельзя обменивать донат-валюту (например, рубли, пополненные через сайт) на игровые ценности и наоборот. Пример: пополнение донат-счёта другого игрока в обмен на игровую валюту или другие ценности запрещено.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> продавать или обменивать игровые ценности, которые были куплены за донат-валюту, не запрещено.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> покупка игровой валюты или ценностей через официальный сайт разрешена.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-30"><div class="rule-top">
+<span class="rn"><a href="#r-2-30">2.30</a></span>
+<div class="rt">Запрещено пытаться нанести ущерб экономике сервера.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> имея достаточное количество денег и имущества, игрок начинает раздавать денежные средства и имущество другим игрокам.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-31"><div class="rule-top">
+<span class="rn"><a href="#r-2-31">2.31</a></span>
+<div class="rt">Запрещено рекламировать на серверах любые проекты, серверы, сайты, сторонние Discord-серверы, YouTube-каналы и тому подобное.</div>
+<span class="pun p-perm">Ban 7 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> если игрок не использует глобальный чат, чтобы дать свои контактные данные для связи, это не будет являться рекламой.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-32"><div class="rule-top">
+<span class="rn"><a href="#r-2-32">2.32</a></span>
+<div class="rt">Запрещено введение в заблуждение, обман администрации на всех ресурсах проекта.</div>
+<span class="pun p-perm">Ban 7–15 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> подделка доказательств, искажение информации в свою пользу, предоставление неполной информации о ситуации.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> по решению руководства сервера может быть выдана перманентная блокировка как на аккаунт, с которого совершен обман, так и на все аккаунты нарушителя. За предоставление услуг по прохождению обзвонов на различные должности, а также за услуги, облегчающие процесс обзвона, может быть выдан чёрный список проекта | PermBan + ЧС проекта</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-33"><div class="rule-top">
+<span class="rn"><a href="#r-2-33">2.33</a></span>
+<div class="rt">Запрещено пользоваться уязвимостью правил.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> игрок объясняет свою невиновность тем, что какой-либо пункт правил недостаточно расписан, но вина очевидна. Либо его действия формально не нарушают конкретного пункта, но всё же наносят ущерб другим игрокам или игровой системе.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> игрок сознательно берёт долг через трейд, не планируя его возвращать, считая, что по правилам это не считается долгом и наказания не будет.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-37"><div class="rule-top">
+<span class="rn"><a href="#r-2-37">2.37</a></span>
+<div class="rt">Запрещены OOC-угрозы, в том числе и завуалированные, а также угрозы наказанием со стороны администрации.</div>
+<span class="pun p-ban">Mute 120 минут / Ban 7–15 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> блокировка аккаунта выдаётся в случае, если есть прямые угрозы жизни, здоровью игрока или его близким. По решению главного администратора может быть выдана перманентная блокировка.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-38"><div class="rule-top">
+<span class="rn"><a href="#r-2-38">2.38</a></span>
+<div class="rt">Запрещено распространять личную информацию игроков и их родственников.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan + ЧС проекта</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> распространение личной информации пользователя без его согласия запрещено.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-39"><div class="rule-top">
+<span class="rn"><a href="#r-2-39">2.39</a></span>
+<div class="rt">Злоупотребление нарушениями правил сервера.</div>
+<span class="pun p-ban">Ban 7–15 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> неоднократное (от шести и более) нарушение правил серверов, которые были совершены за прошедшие 7 дней, с момента проверки истории наказаний игрока.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> наказания, выданные за нарушения правил текстовых чатов, помеху (kick) не учитываются. Исключение: пункты правил 2.54, 3.04 учитываются в качестве злоупотребления нарушениями правил серверов.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> было получено пять наказаний за DM — шестое будет злоупотреблением. Если было получено одно наказание за упоминание родных, два наказания за DB и два наказания за DM, следующее будет считаться злоупотреблением.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-40"><div class="rule-top">
+<span class="rn"><a href="#r-2-40">2.40</a></span>
+<div class="rt">Запрещены совершенно любые деструктивные действия по отношению к проекту: неконструктивная критика, призывы покинуть проект, попытки нарушить развитие проекта или любые другие действия, способные привести к помехам в игровом процессе.</div>
+<span class="pun p-ban">Mute 300 минут / Ban 30 дней (Ban выдается по согласованию с главным администратором)</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-42"><div class="rule-top">
+<span class="rn"><a href="#r-2-42">2.42</a></span>
+<div class="rt">Попытка продажи любого игрового имущества или игрового аккаунта за реальные деньги.</div>
+<span class="pun p-perm">PermBan</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-43"><div class="rule-top">
+<span class="rn"><a href="#r-2-43">2.43</a></span>
+<div class="rt">Запрещена продажа / обмен / покупка поощрительной составляющей от лица проекта, будь то бонус-код, либо промокод, который выдается безвозмездно игрокам в целях промоакций.</div>
+<span class="pun p-mute">Mute 120 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-2-45"><div class="rule-top">
+<span class="rn"><a href="#r-2-45">2.45</a></span>
+<div class="rt">Команде проекта, а также главной администрации разрешено выдавать наказание на своё усмотрение, но каждое наказание согласовывается со специальной администрацией.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> команда проекта может не согласовывать подобные действия со специальной администрацией.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> специальная администрация может выдавать наказания на своё усмотрение.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-47"><div class="rule-top">
+<span class="rn"><a href="#r-2-47">2.47</a></span>
+<div class="rt">Запрещено передвигаться по полям на рабочем грузовом транспорте, если это не обусловлено игровым процессом данной работы.</div>
+<span class="pun p-jail">Jail 60 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> курьер ПВЗ, дальнобойщик и инкассатор не имеют права сокращать маршрут через поля. В случае, если на них совершено нападение, они могут использовать поле для попытки скрыться от преследования. Сотрудники МЧС имеют право передвигаться по полям при необходимости оперативного выполнения своих задач.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-48"><div class="rule-top">
+<span class="rn"><a href="#r-2-48">2.48</a></span>
+<div class="rt">Запрещена продажа, передача, трансфер или покупка репутации семьи любыми способами, скрытие нарушителей, читеров лидером семьи.</div>
+<span class="pun p-ban">Обнуление рейтинга семьи / Ban 15–30 дней / Обнуление игрового аккаунта лидера семьи</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> сокрытие информации о продаже репутации семьи приравнивается к пункту правил 2.24.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-50"><div class="rule-top">
+<span class="rn"><a href="#r-2-50">2.50</a></span>
+<div class="rt">Запрещены задержания, аресты, а также любые действия со стороны игроков, состоящих во фракциях, в интерьере аукциона, казино, а также во время системных мероприятий.</div>
+<span class="pun p-ban">Warn / Ban 10 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> наказание в виде блокировки аккаунта выдается в том случае, если игрок из-за данного нарушения понес ущерб, например, потерял ставку в казино.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-52"><div class="rule-top">
+<span class="rn"><a href="#r-2-52">2.52</a></span>
+<div class="rt">Запрещено неадекватное использование аксессуаров: их неестественное расположение (создающее непристойные образы) или чрезмерное увеличение размера, мешающее игровому процессу (огромные объекты, закрывающие персонажа).</div>
+<span class="pun p-jail">Обнуление аксессуаров / обнуление аксессуаров + Jail 30 минут (при повторном нарушении)</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> слишком большие аксессуары на голове персонажа и тому подобное.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-53"><div class="rule-top">
+<span class="rn"><a href="#r-2-53">2.53</a></span>
+<div class="rt">Запрещено устанавливать названия для внутриигровых ценностей (семей, бизнесов, компаний и др.) с использованием нецензурной лексики, оскорблений, слов политической или религиозной направленности.</div>
+<span class="pun p-ban">Принудительная смена названия семьи / Ban 1 день / при повторном нарушении — обнуление бизнеса</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> к данному пункту также приравнивается использование названий, которые содержат: любые виды рекламы — названия букмекерских контор, казино и игорных платформ; бренды и сервисы — названия реально существующих корпораций и сервисов; наименования и обозначения («администрация», «администрация сервера», «admins team» и др.), которые могут вводить игроков в заблуждение и создавать видимость принадлежности к игровой администрации сервера. Администрация оставляет за собой право ограничивать упоминание любых организаций, если их деятельность связана с насилием, экстремизмом или может вызывать конфликты между игроками.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-54"><div class="rule-top">
+<span class="rn"><a href="#r-2-54">2.54</a></span>
+<div class="rt">Запрещено неуважительное обращение, оскорбление, неадекватное поведение, угрозы в любом их проявлении по отношению к администрации в любом из чатов.</div>
+<span class="pun p-mute">Mute 180 / 300 минут (при повторном нарушении)</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> оформление жалобы в игре с текстом: «Идиоты, когда работать будете?», «Ждите снятия клоуны. Меня тут ДБшат, я 3 жалобы уже подал!!!!!!!!», «МОЗГИ ВКЛЮЧИТЕ, Я УВОЛЮ ВАС ЩА» и аналогичные ситуации, а также при взаимодействии с другими игроками.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-55"><div class="rule-top">
+<span class="rn"><a href="#r-2-55">2.55</a></span>
+<div class="rt">Запрещается багоюз, связанный с анимацией, в любых проявлениях.</div>
+<span class="pun p-jail">Jail 120 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> наказание применяется в случаях, когда, используя ошибку, игрок получает преимущество перед другими игроками.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> если игрок, используя баг, убирает ограничение на использование оружия в зелёной зоне, сбивает темп стрельбы или быстро перемещается, используя баг анимации.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> разрешается использование сбива темпа стрельбы в войне за бизнес при согласии обеих сторон и с предварительным уведомлением следящего администратора в соответствующей беседе. Исключение: на семейных активностях (например, захват завода, фермы Гарели и т.п.), а также в зонах криминальной активности допускается сбив анимации стрельбы.</div>
+</div>
+</article>
+<article class="rule rv" id="r-2-57"><div class="rule-top">
+<span class="rn"><a href="#r-2-57">2.57</a></span>
+<div class="rt">Запрещается брать в долг игровые ценности и не возвращать их.</div>
+<span class="pun p-perm">Ban 30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> займ может быть осуществлен только через зачисление игровых ценностей на банковский счет. Максимальный срок займа — 30 календарных дней, если займ не был возвращен, аккаунт должника блокируется.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> при невозврате игровых ценностей общей стоимостью менее 5 миллионов включительно аккаунт будет заблокирован на 30 дней, если более 5 миллионов — аккаунт будет заблокирован навсегда.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> жалоба на игрока, который занял игровые ценности и не вернул в срок, подлежит рассмотрению только при наличии подтверждения суммы и условий займа в игровом процессе. Меры в отношении должника могут быть приняты только при наличии жалобы и доказательств. Жалоба на должника подается в течение 10 дней после истечения срока займа. Договоры вне игры не будут считаться доказательствами.</div>
+</div>
+</article></div></section>
+<section id="s3"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 3</span><h2>Игровые чаты</h2></div><p class="sec-desc">Правила текстового и голосового общения: caps, флуд, оскорбления, реклама и репорты.</p><article class="rule rv" id="r-3-02"><div class="rule-top">
+<span class="rn"><a href="#r-3-02">3.02</a></span>
+<div class="rt">Запрещено использование верхнего регистра (Caps Lock) при написании любого текста в любом чате.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> «ПрОдАм», «куплю МАШИНУ».</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-03"><div class="rule-top">
+<span class="rn"><a href="#r-3-03">3.03</a></span>
+<div class="rt">Любые формы оскорблений, издевательств, расизма, дискриминации, религиозной враждебности, сексизма в OOC чате запрещены.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-04"><div class="rule-top">
+<span class="rn"><a href="#r-3-04">3.04</a></span>
+<div class="rt">Запрещено оскорбление или косвенное упоминание родных вне зависимости от чата (IC или OOC).</div>
+<span class="pun p-ban">Mute 300 минут / Ban 7 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> термины «MQ», «rnq» расцениваются как упоминание родных.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> если упоминание родных было совершено в ходе Role Play процесса и не содержало в себе прямого или завуалированного оскорбления.</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-05"><div class="rule-top">
+<span class="rn"><a href="#r-3-05">3.05</a></span>
+<div class="rt">Запрещен флуд — 3 и более повторяющихся сообщений от одного и того же игрока.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-06"><div class="rule-top">
+<span class="rn"><a href="#r-3-06">3.06</a></span>
+<div class="rt">Запрещено злоупотребление знаков препинания и прочих символов.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> «???????», «!!!!!!!», «Дааааааааааааааааааааааа» и так далее.</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-08"><div class="rule-top">
+<span class="rn"><a href="#r-3-08">3.08</a></span>
+<div class="rt">Запрещены любые формы «слива» посредством использования глобальных чатов.</div>
+<span class="pun p-perm">PermBan</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-10"><div class="rule-top">
+<span class="rn"><a href="#r-3-10">3.10</a></span>
+<div class="rt">Запрещена выдача себя за администратора, если игрок таковым не является.</div>
+<span class="pun p-ban">Ban 7–15 дней + ЧС сервера</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> наказание за данное нарушение применяется в случае, если игрок, притворяясь администратором, пытается получить выгоду или преимущество в игровом процессе.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> игрок, представившись администратором, угрожает блокировкой аккаунта с целью снижения цены при покупке чего-либо.</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-11"><div class="rule-top">
+<span class="rn"><a href="#r-3-11">3.11</a></span>
+<div class="rt">Запрещено введение игроков проекта в заблуждение путем злоупотребления командами.</div>
+<span class="pun p-perm">Ban 15–30 дней / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> /me чтобы поднять кошелек введите /pay 228 5000. Для продажи автомобиля введите /sellmycar id 2828 (счёт в банке) цена.</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-12"><div class="rule-top">
+<span class="rn"><a href="#r-3-12">3.12</a></span>
+<div class="rt">Запрещено подавать репорт: написанный транслитом; не по теме (Offtop); написанный с включённым Caps Lock; содержащий нецензурную брань; повторяющий обращение, на которое уже был дан ответ.</div>
+<span class="pun p-mute">Report Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> наказание за нарушение любого из вышеперечисленных пунктов может быть выдано с причиной «Оффтоп в репорт».</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-14"><div class="rule-top">
+<span class="rn"><a href="#r-3-14">3.14</a></span>
+<div class="rt">Запрещено включать музыку в Voice Chat.</div>
+<span class="pun p-mute">Mute 60 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-16"><div class="rule-top">
+<span class="rn"><a href="#r-3-16">3.16</a></span>
+<div class="rt">Запрещено создавать посторонние шумы или звуки.</div>
+<span class="pun p-mute">Устное предупреждение / Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> посторонние звуки на фоне речи, мешающие взаимодействию игроков посредством голосового чата. Сильное искажение звука, исходящее из микрофона. Намеренно портить игру другим игрокам (кричать, перебивать).</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-18"><div class="rule-top">
+<span class="rn"><a href="#r-3-18">3.18</a></span>
+<div class="rt">Запрещены любые споры, конфликты и обсуждения на политические, религиозные, расовые и национальные темы, а также провокация игроков к коллективному флуду и токсичным беспорядкам в любом из чатов.</div>
+<span class="pun p-mute">Mute 180 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-19"><div class="rule-top">
+<span class="rn"><a href="#r-3-19">3.19</a></span>
+<div class="rt">Запрещено использование сторонних программ для изменения голоса.</div>
+<span class="pun p-mute">Mute 60 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-20"><div class="rule-top">
+<span class="rn"><a href="#r-3-20">3.20</a></span>
+<div class="rt">Запрещено использование транслита в любом из чатов.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> «Privet», «Kak dela», «Narmalna».</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-21"><div class="rule-top">
+<span class="rn"><a href="#r-3-21">3.21</a></span>
+<div class="rt">Запрещается реклама промокодов в игре в любом виде во всех чатах.</div>
+<span class="pun p-ban">Ban 15 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exc">Исключение:</span> промокоды, предоставленные разработчиками, а также распространяемые через официальные ресурсы проекта; сообщения, которые содержат промокод и написаны по просьбе другого игрока.</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-22"><div class="rule-top">
+<span class="rn"><a href="#r-3-22">3.22</a></span>
+<div class="rt">Запрещено публиковать любые объявления в помещениях государственных организаций вне зависимости от чата (IC или OOC).</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> в помещении центральной больницы писать в чат: «Продам эксклюзивную шапку дешево!!!»</div>
+</div>
+</article>
+<article class="rule rv" id="r-3-23"><div class="rule-top">
+<span class="rn"><a href="#r-3-23">3.23</a></span>
+<div class="rt">Запрещено использование нецензурных слов, в том числе завуалированных и литературных, в VIP чате.</div>
+<span class="pun p-mute">Mute 30 минут</span>
+</div>
+</article>
+<article class="rule rv" id="r-3-24"><div class="rule-top">
+<span class="rn"><a href="#r-3-24">3.24</a></span>
+<div class="rt">Запрещено токсичное поведение в IC чате, направленное на унижение чести и достоинства личности игрока. В частности, запрещены оскорбления, затрагивающие половую принадлежность, физические или речевые особенности, в том числе в завуалированной форме.</div>
+<span class="pun p-mute">Устное предупреждение / Mute 30 минут</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> токсичным поведением считается, если оно: носит навязчивый и регулярный характер (не разовая реплика, а поток оскорблений); не обусловлено игровым процессом (не имеет IC-логики или сильно выходит за её рамки); сопровождается обильным использованием нецензурной лексики; направлено на унижение личности, а не отыгрыш ситуации; продолжается после реакции/предупреждения со стороны других игроков или администрации; создает дискомфорт и мешает игровому процессу окружающих.</div>
+</div>
+</article></div></section>
+<section id="s4"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 4</span><h2>Правила игровых аккаунтов</h2></div><p class="sec-desc">Регистрация, никнеймы, твинки, передача имущества и ответственность администрации.</p><article class="rule rv" id="r-4-01"><div class="rule-top">
+<span class="rn"><a href="#r-4-01">4.01</a></span>
+<div class="rt">Создавая игровой аккаунт на нашем проекте, игрок автоматически соглашается со всеми правилами проекта.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+</article>
+<article class="rule rv" id="r-4-02"><div class="rule-top">
+<span class="rn"><a href="#r-4-02">4.02</a></span>
+<div class="rt">Администрация сервера не несет ответственности за аккаунты игроков, а также за содержащиеся на них или утерянные материальные игровые ценности в случаях взлома, обмана, невнимательности и других аналогичных ситуаций.</div>
+<span class="pun p-other">без наказания</span>
+</div>
+</article>
+<article class="rule rv" id="r-4-03"><div class="rule-top">
+<span class="rn"><a href="#r-4-03">4.03</a></span>
+<div class="rt">Передача своего личного игрового аккаунта третьим лицам.</div>
+<span class="pun p-perm">PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> передачей аккаунта является предоставление третьим лицам паролей, пин-кодов и данных, которые дают доступ к игровому аккаунту.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-04"><div class="rule-top">
+<span class="rn"><a href="#r-4-04">4.04</a></span>
+<div class="rt">Разрешается зарегистрировать максимально только три игровых аккаунта на сервере.</div>
+<span class="pun p-perm">PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> блокировке подлежат все аккаунты, созданные после третьего твинка.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-05"><div class="rule-top">
+<span class="rn"><a href="#r-4-05">4.05</a></span>
+<div class="rt">Запрещена передача либо трансфер игровых ценностей между игровыми аккаунтами либо серверами, а также в целях удержания имущества.</div>
+<span class="pun p-ban">Warn / Ban 15–30 дней</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> передать бизнес, АЗС, дом или любые другие игровые материальные ценности с одного аккаунта игрока на другой / используя свой твинк / договорившись заранее с игроком и иные способы удержания.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> в зависимости от степени нарушения администратор может ограничиться выдачей предупреждения (warn) без применения блокировки. Каждая ситуация рассматривается индивидуально. При принятии решения администратор должен опираться на правила проекта и имеющиеся доказательства.</div>
+<div class="blk"><span class="lbl prim">Примечание:</span> помимо указанных выше наказаний, по данному пункту может быть выдана перманентная блокировка на любой из аккаунтов, участвовавших в передаче. Выдача перманентной блокировки возможна только по согласованию с руководством сервера, если наказание выдаёт администратор, либо с руководством технических специалистов, если наказание выдаёт технический специалист.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-06"><div class="rule-top">
+<span class="rn"><a href="#r-4-06">4.06</a></span>
+<div class="rt">Никнейм игрового аккаунта должен быть в формате "Имя_Фамилия" на английском языке.</div>
+<span class="pun p-other">Устное замечание + смена игрового никнейма</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> John_Scatman — это правильный Role Play игровой никнейм, в котором не содержится ошибок.</div>
+<div class="blk"><span class="lbl exmp">Пример:</span> _scatman_John — это неправильный Role Play игровой никнейм, в котором содержатся определенные ошибки.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-07"><div class="rule-top">
+<span class="rn"><a href="#r-4-07">4.07</a></span>
+<div class="rt">В игровом никнейме запрещено использовать более двух заглавных букв.</div>
+<span class="pun p-other">Устное замечание + смена игрового никнейма</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> одна заглавная буква в первой букве имени, вторая заглавная буква в первой букве фамилии, большего быть не может.</div>
+<div class="blk"><span class="lbl exc">Исключение:</span> приставки к фамилиям, например: DeSanta, MacWeazy и так далее.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-08"><div class="rule-top">
+<span class="rn"><a href="#r-4-08">4.08</a></span>
+<div class="rt">Запрещено использовать никнейм, который не соответствует реальным именам и фамилиям и не несет в себе абсолютно никакой смысловой нагрузки.</div>
+<span class="pun p-other">Устное замечание + смена игрового никнейма</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> Super_Man, Vlados_Vidos, Machine_Killer — это неправильные Role Play игровые никнеймы, в которых содержатся определенные ошибки.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-09"><div class="rule-top">
+<span class="rn"><a href="#r-4-09">4.09</a></span>
+<div class="rt">Запрещено использовать никнейм, содержащий в себе матерные слова или оскорбления (в том числе завуалированные), а также слова политической или религиозной направленности.</div>
+<span class="pun p-perm">Устное замечание + смена игрового никнейма / PermBan</span>
+</div>
+</article>
+<article class="rule rv" id="r-4-10"><div class="rule-top">
+<span class="rn"><a href="#r-4-10">4.10</a></span>
+<div class="rt">Запрещено создавать никнейм, повторяющий или похожий на существующие никнеймы игроков или администраторов по их написанию.</div>
+<span class="pun p-perm">Устное замечание + смена игрового никнейма / PermBan</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl exmp">Пример:</span> подменять букву i на L и так далее, по аналогии.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-11"><div class="rule-top">
+<span class="rn"><a href="#r-4-11">4.11</a></span>
+<div class="rt">Владеть бизнесами разрешается с одного основного аккаунта.</div>
+<span class="pun p-other">Обнуление твинк-аккаунта</span>
+</div>
+</article>
+<article class="rule rv" id="r-4-14"><div class="rule-top">
+<span class="rn"><a href="#r-4-14">4.14</a></span>
+<div class="rt">Запрещено, имея транспортную или строительную компанию, не проявлять активность в игре.</div>
+<span class="pun p-other">Обнуление компании без компенсации</span>
+</div>
+<div class="blocks">
+<div class="blk"><span class="lbl prim">Примечание:</span> если не заходить в игру в течение 5 дней, не чинить транспорт в ТК, не проявлять активность в СК — компания обнуляется автоматически.</div>
+</div>
+</article>
+<article class="rule rv" id="r-4-15"><div class="rule-top">
+<span class="rn"><a href="#r-4-15">4.15</a></span>
+<div class="rt">Запрещено создавать промокод, идентичный промокоду блогера проекта, а также любой промокод, который не относится к рефералу и имеет возможность пассивного заработка.</div>
+<span class="pun p-other">Перманентная блокировка аккаунта или обнуление имущества, заработанного с помощью промокода, а также самого промокода</span>
+</div>
+</article></div></section>
+<section id="admin"><div class="wrap"><div class="sec-head"><span class="sec-num">Раздел 5</span><h2>Правила и обязанности администрации</h2></div>
+<p class="sec-desc">Обязанности, запреты и полномочия администрации проекта: игровое имущество, основные правила работы, восстановление в должности и игра на твинк аккаунтах.</p>
+<h3 class="admin-sub">Общая информация (1.01–1.11)</h3>
+<article class="rule rv" id="r-a-1-01"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-01">1.01</a></span>
+<div class="rt">Администратор — это один из представителей игрового сервера, который помогает нашим дорогим игрокам в решении всеразличных вопросов, а также следит за порядком и соблюдением всех установленных правил на игровых серверах проекта.</div>
+<span class="pun ('p-ok', 'Разрешено')">Роль</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-02"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-02">1.02</a></span>
+<div class="rt">В обязанности администратора входит:</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанности</span>
+</div>
+<div class="blocks"><div class="blk">контроль всего ролевого игрового процесса;</div><div class="blk">модерация поданных игроками жалоб в игре;</div><div class="blk">модерация определенных форумных разделов;</div><div class="blk">курирование и слежка за фракциями;</div><div class="blk">оказание своевременной помощи игрокам сервера;</div><div class="blk">повышение уровня досуга игроков;</div><div class="blk">прочие не менее важные игровые моменты.</div></div></article>
+<article class="rule rv" id="r-a-1-03"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-03">1.03</a></span>
+<div class="rt">Руководителем администрации всего проекта является специальный администратор, руководителем администрации конкретного сервера — главный администратор, а также заместитель главного администратора.</div>
+<span class="pun ('p-other', 'Порядок')">Структура</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-04"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-04">1.04</a></span>
+<div class="rt">Повышение по должностям в составе происходит по решению главного администратора или заместителя главного администратора, в соответствии с требованиями к должности, на которую рассматривается повышение.</div>
+<span class="pun ('p-other', 'Порядок')">Порядок</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-05"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-05">1.05</a></span>
+<div class="rt">Каждый администратор сервера имеет полное право на выходные дни или отпуск с одобрения главного администратора или заместителя главного администратора.</div>
+<span class="pun ('p-ok', 'Разрешено')">Право</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-06"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-06">1.06</a></span>
+<div class="rt">У администрации работает система выговоров, которая препятствует их повышению и пребыванию в статусе администратора.</div>
+<span class="pun ('p-other', 'Порядок')">Выговоры</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-07"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-07">1.07</a></span>
+<div class="rt">Выговор снимается по решению главного администратора или заместителя главного администратора по итогам проявленной активности и результатов работы.</div>
+<span class="pun ('p-other', 'Порядок')">Порядок</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-08"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-08">1.08</a></span>
+<div class="rt">Администратор сервера является ООС персонажем, который, в свою очередь, не может целенаправленно препятствовать или вступать в любой РП-процесс на игровом сервере.</div>
+<span class="pun ('p-ban', 'Запрещено')">Ограничение</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> все взаимодействия игроков с администратором происходят в OOC, если администратор вступил в диалог с кем-либо, данный диалог автоматически является OOC. В диалоге с присутствием администратора разговор можно вести в любом чате.</div></div></article>
+<article class="rule rv" id="r-a-1-09"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-09">1.09</a></span>
+<div class="rt">Администрация проекта никогда не станет запрашивать всевозможные личные данные игроков сервера. В случае поступления подобного запроса необходимо незамедлительно сообщить главному администратору или его заместителю.</div>
+<span class="pun ('p-duty', 'Обязанность')">Приватность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-1-10"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-10">1.10</a></span>
+<div class="rt">Иерархия должностей администрации:</div>
+<span class="pun ('p-other', 'Порядок')">Иерархия</span>
+</div>
+<div class="blocks"><div class="blk">специальный администратор;</div><div class="blk">заместитель специального администратора;</div><div class="blk">главный администратор;</div><div class="blk">заместитель главного администратора;</div><div class="blk">куратор администрации / агентов поддержки / организаций;</div><div class="blk">старший администратор (возможность занять должность куратора);</div><div class="blk">администратор (возможность занять должность старшего следящего или заместителя куратора, в некоторых исключениях может занять должность куратора);</div><div class="blk">старший модератор (в некоторых исключениях может занять должность старшего следящего/заместителя куратора);</div><div class="blk">модератор (возможность занять должность следящего/куратора форума);</div><div class="blk">младший модератор.</div></div></article>
+<article class="rule rv" id="r-a-1-11"><div class="rule-top">
+<span class="rn"><a href="#r-a-1-11">1.11</a></span>
+<div class="rt">Главному администратору разрешается устанавливать дополнительные правила на своем сервере, которые не будут противоречить правилам серверов.</div>
+<span class="pun ('p-ok', 'Разрешено')">Право</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> все дополнительные правила должны быть расписаны в единой теме, в разделе администрации своего сервера на форуме и должны быть согласованы со специальным администратором.</div></div></article>
+<h3 class="admin-sub">Игровое имущество (2.01–2.06)</h3>
+<article class="rule rv" id="r-a-2-01"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-01">2.01</a></span>
+<div class="rt">Важно понимать, что администратор сервера — это бывший и возможно будущий игрок, который за время своего пребывания на игровом сервере мог нажить игровые ценности собственными усилиями.</div>
+<span class="pun ('p-other', 'Порядок')">Пояснение</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-2-02"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-02">2.02</a></span>
+<div class="rt">Каждый администратор имеет полное право на владение имуществом, транспортными средствами, аксессуарами.</div>
+<span class="pun ('p-ok', 'Разрешено')">Право</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-2-03"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-03">2.03</a></span>
+<div class="rt">Администратор имеет право распоряжаться собственными игровыми ценностями по своему усмотрению, учитывая некоторые запреты.</div>
+<span class="pun ('p-ok', 'Разрешено')">Право</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-2-04"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-04">2.04</a></span>
+<div class="rt">Администратору запрещено владеть игровым бизнесом или автозаправочной станцией, а также транспортной или строительной компанией.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> техническим специалистам допускается владеть игровым бизнесом (с согласования руководства), если обязанности «логирования» на нем не выполняются. Техническому специалисту, работающему с «логированием» на сервере BLACK, допускается иметь на всех серверах игровой бизнес, за исключением BLACK сервера. Техническому специалисту, работающему с «форумом», допускается иметь игровой бизнес независимо от сервера.</div><div class="blk"><span class="lbl exc">Исключение:</span> всеразличные розыгрыши, конкурсы или аукционы, но руководство должно дать разрешение на подобные действия, а также лично передать бизнес.</div></div></article>
+<article class="rule rv" id="r-a-2-05"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-05">2.05</a></span>
+<div class="rt">Администратору запрещено заниматься перепродажей игровых ценностей.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exc">Исключение:</span> между своих коллег или с одобрения главного администратора либо его заместителя.</div><div class="blk"><span class="lbl prim">Примечание:</span> согласование на продажу и покупку игровых ценностей при игре на твинк аккаунте не требуется.</div></div></article>
+<article class="rule rv" id="r-a-2-06"><div class="rule-top">
+<span class="rn"><a href="#r-a-2-06">2.06</a></span>
+<div class="rt">Администратору строго запрещено передавать любые вещи или ценности, которые были получены с помощью использования команд администратора.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<h3 class="admin-sub">Основные правила (3.01–3.34)</h3>
+<article class="rule rv" id="r-a-3-01"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-01">3.01</a></span>
+<div class="rt">Игрок, занявший должность администратора, обязан выполнять поставленные задачи, ежедневный норматив, а также обязанности, входящие в занимаемую должность.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-02"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-02">3.02</a></span>
+<div class="rt">Запрещено снимать или заменять наказания, выданные другим администратором.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exc">Исключение:</span> главный администратор, заместитель главного администратора и специальная администрация.</div></div></article>
+<article class="rule rv" id="r-a-3-03"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-03">3.03</a></span>
+<div class="rt">Все наказания обязательно должны выдаваться строго по регламенту всех правил серверов.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-04"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-04">3.04</a></span>
+<div class="rt">Администратор оставляет за собой право выбирать, какое наказание выдать, руководствуясь правилами серверов.</div>
+<span class="pun ('p-ok', 'Разрешено')">Право</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-05"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-05">3.05</a></span>
+<div class="rt">Администратор обязан соблюдать субординацию по отношению к игрокам и коллегам.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-06"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-06">3.06</a></span>
+<div class="rt">Запрещено выдавать наказания по доказательствам, которые предоставили в личные сообщения.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> все жалобы и обжалования от игроков рассматриваются в специально отведенных разделах форума, а также официальных Discord каналах для каждого из серверов.</div></div></article>
+<article class="rule rv" id="r-a-3-07"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-07">3.07</a></span>
+<div class="rt">Администратор обязан хранить доказательства нарушений в течение 3-х дней.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-08"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-08">3.08</a></span>
+<div class="rt">Запрещено показывать свое преимущество над игроками.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-09"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-09">3.09</a></span>
+<div class="rt">Запрещено создавать транспортные средства в людных местах и перед игроками, не имея на то причины.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-10"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-10">3.10</a></span>
+<div class="rt">Разрешено создавать транспортные средства для помощи игрокам сервера: всеразличные РП-ситуации, для снятия какого-либо ролика, организация мероприятий и так далее.</div>
+<span class="pun ('p-ok', 'Разрешено')">Разрешено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> администрации также разрешено использовать личный транспорт исключительно для контроля игрового процесса и оперативного реагирования на ситуацию на сервере.</div></div></article>
+<article class="rule rv" id="r-a-3-11"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-11">3.11</a></span>
+<div class="rt">Администратор обязан выдавать наказания беспристрастно.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-12"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-12">3.12</a></span>
+<div class="rt">Администратор обязан знать все правила серверов и команды, используемые на серверах.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-13"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-13">3.13</a></span>
+<div class="rt">Администратору запрещено разглашать внутреннюю информацию проекта и работы администрации.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exc">Исключение:</span> разрешена публикация чата в тех случаях, когда скриншот или видео согласовано с главным администратором либо его заместителем.</div></div></article>
+<article class="rule rv" id="r-a-3-14"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-14">3.14</a></span>
+<div class="rt">Запрещено угрожать игрокам.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-15"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-15">3.15</a></span>
+<div class="rt">Занимая должность администратора, запрещено менять себе игровой ник.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exc">Исключение:</span> смена игрового ника возможна по весомой причине, через согласование с руководством сервера.</div></div></article>
+<article class="rule rv" id="r-a-3-16"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-16">3.16</a></span>
+<div class="rt">Запрещено давать некорректные ответы игрокам в репорт.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> ответы «Уточните», «РП путем», «Иду», «Бегу», «Слежу», «Мчусь», «Работаю» и тому подобные. В данном случае правильным будет ответ «Работаю по вашей жалобе».</div><div class="blk"><span class="lbl prim">Примечание:</span> ответ должен быть понятен и быть максимально доходчив для игрока.</div></div></article>
+<article class="rule rv" id="r-a-3-17"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-17">3.17</a></span>
+<div class="rt">Запрещено выдавать игроку жизни, оружие, транспортные средства, игровые ценности, не имея на то какой-либо веской причины.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-18"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-18">3.18</a></span>
+<div class="rt">Администраторам запрещено предоставлять игрокам и другой администрации доказательства с нарушениями.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exc">Исключение:</span> доказательства должны быть предоставлены в обязательном порядке по просьбе специальной администрации, руководства сервера или команды проекта.</div></div></article>
+<article class="rule rv" id="r-a-3-19"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-19">3.19</a></span>
+<div class="rt">Запрещено занимать какие-либо должности на проектах со схожей тематикой.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-20"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-20">3.20</a></span>
+<div class="rt">Администрации проекта запрещается использование различных чит-программ, вспомогательных софтов для удобства в работе.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> используется только основная сборка администрации, которая выдается от разработчиков проекта, в которой уже содержится всё необходимое.</div></div></article>
+<article class="rule rv" id="r-a-3-21"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-21">3.21</a></span>
+<div class="rt">Администратор сервера обязан модерировать жалобы от игроков, находящиеся на форуме, занимая должность куратора форума.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> жалобы на администрацию рассматривает руководство сервера или специальная администрация.</div><div class="blk"><span class="lbl prim">Примечание:</span> жалобы на лидеров рассматривает куратор организаций и его заместитель.</div></div></article>
+<article class="rule rv" id="r-a-3-22"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-22">3.22</a></span>
+<div class="rt">Администрация, проводящая обзвоны на всеразличные посты, обязана полностью записывать данный процесс с помощью программ видеофиксации и по требованию предоставлять данное видео главному администратору сервера, его заместителю или специальной администрации.</div>
+<span class="pun ('p-duty', 'Обязанность')">Обязанность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-23"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-23">3.23</a></span>
+<div class="rt">Администрация проекта вправе оказывать помощь игрокам в решении проблем, которые они не могут устранить самостоятельно.</div>
+<span class="pun ('p-ok', 'Разрешено')">Помощь</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl exmp">Пример:</span> транспортное средство игрока оказалось в воде или остановилось в поле без топлива, при этом добраться до ближайшего магазина 24/7 сложно или занимает много времени.</div><div class="blk"><span class="lbl prim">Примечание:</span> помощь может быть оказана только в том случае, если игрок не получает преимущества перед другими участниками игрового процесса (например, во время перестрелки, погони или задержания сотрудниками государственных организаций).</div></div></article>
+<article class="rule rv" id="r-a-3-24"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-24">3.24</a></span>
+<div class="rt">Администрации проекта запрещено играть в казино, принимать участие в системных мероприятиях и открывать контейнеры, кроме выделенного на это времени. Разрешено с 20:00 до 8:00.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> игра в казино и открытие контейнеров в выделенное время разрешены, если на сервере достаточно администраторов в сети, на все жалобы и вопросы даны ответы.</div><div class="blk"><span class="lbl prim">Примечание:</span> системными мероприятиями являются: компьютерный клуб, тематические эвенты (Новый год, Хэллоуин) и т.д.</div></div></article>
+<article class="rule rv" id="r-a-3-25"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-25">3.25</a></span>
+<div class="rt">Администрации проекта запрещено работать на любых работах в любое время.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> фракционные задания и тому подобные способы заработка во фракциях также находятся под запретом.</div><div class="blk"><span class="lbl exc">Исключение:</span> выполнение заданий BLACK PASS по согласованию с главным администратором.</div></div></article>
+<article class="rule rv" id="r-a-3-26"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-26">3.26</a></span>
+<div class="rt">Если администратор ушел с должности, то возможность восстановиться зависит от его предыдущей должности:</div>
+<span class="pun ('p-other', 'Порядок')">Восстановление</span>
+</div>
+<div class="blocks"><div class="blk">младший модератор может восстановиться только в течение 30-ти дней после ухода с должности;</div><div class="blk">модератор и выше могут восстановиться в течение 90 дней после ухода с должности.</div><div class="blk"><span class="lbl prim">Примечание:</span> восстановление возможно только на должность младшего модератора или модератора (на усмотрение специальной администрации или главного администратора).</div><div class="blk"><span class="lbl prim">Примечание:</span> кандидат на восстановление обязательно должен пройти проверку на знание правил серверов. Видеофиксация проверки должна быть сохранена и предоставлена специальной администрации в случае запроса.</div></div></article>
+<article class="rule rv" id="r-a-3-27"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-27">3.27</a></span>
+<div class="rt">Если игрок повторно занимает должность администратора на сервере и покидает её по необъективным причинам, его аккаунт может быть заблокирован на срок до 30 дней.</div>
+<span class="pun ('p-other', 'Порядок')">Блокировка</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> если игрок покинул должность из-за нарушения правил администрации, его аккаунт может быть заблокирован независимо от того, занимал ли он пост администратора впервые или нет.</div></div></article>
+<article class="rule rv" id="r-a-3-28"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-28">3.28</a></span>
+<div class="rt">В случае ухода с должности администратора есть возможность восстановиться через обзвон только на тот же сервер.</div>
+<span class="pun ('p-other', 'Порядок')">Восстановление</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> решение о восстановлении администратора принимает главный администратор.</div><div class="blk"><span class="lbl exmp">Пример:</span> администратор сервера Yellow был переведен на сервер White, а с сервера White покинул пост администратора по собственному желанию. В этом случае восстановление данному администратору доступно только на сервер White, на сервер Yellow восстановление запрещено.</div></div></article>
+<article class="rule rv" id="r-a-3-29"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-29">3.29</a></span>
+<div class="rt">Администратору запрещено находиться в семьях игроков и создавать свои семьи.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> возможно создание семьи главным администратором сервера, присутствие в ней не запрещается.</div></div></article>
+<article class="rule rv" id="r-a-3-30"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-30">3.30</a></span>
+<div class="rt">Администратору запрещено принимать от игроков и передавать игрокам любые игровые ценности (авто, деньги, аксессуары и т.д.) без разрешения главного администратора или его заместителя.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-31"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-31">3.31</a></span>
+<div class="rt">Главный администратор несет ответственность за свою команду администраторов, имеет право формировать команду на свое усмотрение, назначать на должности, а также снимать с должности администратора по утрате доверия.</div>
+<span class="pun ('p-duty', 'Обязанность')">Ответственность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-32"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-32">3.32</a></span>
+<div class="rt">Каждый администратор в обязательном порядке должен установить дополнительную защиту на аккаунт, сделав привязку электронной почты, а также установить секретный код или авторизацию с помощью Google Authenticator.</div>
+<span class="pun ('p-duty', 'Обязанность')">Безопасность</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-3-33"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-33">3.33</a></span>
+<div class="rt">Если администратор желает заниматься созданием контента, связанного с игровым процессом или деятельностью администрации, он должен обратиться к главному администратору и пройти специальный инструктаж.</div>
+<span class="pun ('p-other', 'Порядок')">Контент</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> съемка на других проектах со схожей тематикой запрещена.</div><div class="blk"><span class="lbl prim">Примечание:</span> публикация контента, не согласованного с главным администратором, может повлечь снятие администратора с должности.</div></div></article>
+<article class="rule rv" id="r-a-3-34"><div class="rule-top">
+<span class="rn"><a href="#r-a-3-34">3.34</a></span>
+<div class="rt">Администраторы могут использовать свои личные транспортные средства для патрулирования сервера, помощи игрокам и поиска нарушителей.</div>
+<span class="pun ('p-ok', 'Разрешено')">Разрешено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> патрулирование должно происходить в местах повышенной активности игроков.</div></div></article>
+<h3 class="admin-sub">Твинки (4.01–4.04)</h3>
+<article class="rule rv" id="r-a-4-01"><div class="rule-top">
+<span class="rn"><a href="#r-a-4-01">4.01</a></span>
+<div class="rt">Всем администраторам разрешается играть с твинк аккаунта по согласованию с главным администратором и при условии выполнения норматива.</div>
+<span class="pun ('p-ok', 'Разрешено')">Разрешено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> руководство сервера ведет реестр таких аккаунтов и контролирует активность администрации. В случае нестабильной ситуации на сервере в течение длительного времени главный администратор может ограничить игру на твинк аккаунтах.</div><div class="blk"><span class="lbl prim">Примечание:</span> игра на твинк аккаунте допускается только при стабильной ситуации на сервере.</div><div class="blk"><span class="lbl prim">Примечание:</span> если администратор впервые встал на свою должность, он может согласовать игру на твинк аккаунте не ранее чем через 7 дней с момента его назначения.</div></div></article>
+<article class="rule rv" id="r-a-4-02"><div class="rule-top">
+<span class="rn"><a href="#r-a-4-02">4.02</a></span>
+<div class="rt">Запрещено занимать руководящие должности во фракции.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+</article>
+<article class="rule rv" id="r-a-4-03"><div class="rule-top">
+<span class="rn"><a href="#r-a-4-03">4.03</a></span>
+<div class="rt">Жалоба на игрока рассматривается как на администратора.</div>
+<span class="pun ('p-other', 'Порядок')">Порядок</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> если администратор нарушил правила сервера, находясь на твинк аккаунте, то он получает наказание в виде выговора.</div></div></article>
+<article class="rule rv" id="r-a-4-04"><div class="rule-top">
+<span class="rn"><a href="#r-a-4-04">4.04</a></span>
+<div class="rt">Запрещено использовать привилегии администратора, находясь на твинк аккаунте.</div>
+<span class="pun ('p-ban', 'Запрещено')">Запрещено</span>
+</div>
+<div class="blocks"><div class="blk"><span class="lbl prim">Примечание:</span> при игре с твинк аккаунта администратору запрещено самостоятельно рассматривать ситуации, связанные с нарушениями игроков, и выдавать наказания. Все подобные случаи должны передаваться вместе с доказательствами заместителю куратора администрации либо куратору администрации для принятия решения.</div><div class="blk"><span class="lbl exmp">Пример:</span> говорить о выдаче наказания, которая будет произведена с основного аккаунта, тем самым оказывая влияние на игрока и демонстрируя преимущество над ним.</div></div></article>
+</div></section>
+
+<section id="updates"><div class="wrap"><div class="sec-head"><span class="sec-num">Приложение</span><h2>История изменений</h2></div><p class="sec-desc">Хронология глобальных правок правил по официальным постам администрации.</p><div class="upd rv"><h3>03.04.2026 — Пост #2 (Sander_Kligan)</h3><ul><li>Внесены глобальные изменения в общие правила серверов.</li><li>Правила действуют с 04.04.2026.</li></ul></div><div class="upd rv"><h3>11.09.2026 (ред. 14.09.2026) — Пост #3 (Sander_Kligan)</h3><ul><li>Изменены пункты: 2.02, 2.03, 2.04, 2.19, 2.48.</li><li>2.03 — уточнены исключения по движению по полям (кроссовые мотоциклы, внедорожники, начальный скутер).</li><li>2.04 — раньше было Ban 10 дней за любые помехи работам; теперь — Ban 3 дня (по согласованию с ГА, ЗГА) за существенные помехи игровому процессу.</li><li>2.19 — добавлено примечание: запрещён DM и умышленный таран игроков, выполняющих системную работу (дальнобойщик, водитель автобуса, водолаз) — Ban 3 дня.</li><li>2.48 — добавлено наказание Ban 15–30 дней.</li></ul></div><div class="upd rv"><h3>13.11.2026 — Пост #4 (Myron_Capone)</h3><ul><li>Изменены пункты: 2.01, 3.12, 4.05.</li><li>2.01 — из примечания убрано «бегать или ходить по столам в казино».</li><li>3.12 — пункт переписан; добавлено примечание о причине «Оффтоп в репорт».</li><li>4.05 — наказание изменено: было Warn / Ban 15 дней / PermBan, стало Warn / Ban 15–30 дней; добавлено примечание о возможной перманентной блокировке по согласованию с руководством.</li><li>Правила вступают в силу с 14.11.2026.</li></ul></div>
+<h3 class="admin-hist">Изменения в правилах администрации</h3>
+<div class="upd rv"><h3>02.08.2022 — Пост #3 (Sander_Kligan)</h3><ul><li>3.24 — уточнена помощь игрокам: чинить или переворачивать транспорт разрешено только при поломке из-за бага, в остальных случаях — рекомендация вызвать механика.</li></ul></div>
+<div class="upd rv"><h3>18.08.2023 — Пост #4 (Sander_Kligan)</h3><ul><li>Существенные изменения в правилах администрации.</li></ul></div>
+<div class="upd rv"><h3>24.12.2024 — Пост #5 (Sander_Kligan)</h3><ul><li>3.26 — восстановление теперь зависит от предыдущей должности: младший модератор — 30 дней, модератор и выше — 90 дней.</li></ul></div>
+<div class="upd rv"><h3>20.03.2025 — Пост #6 (Sander_Kligan)</h3><ul><li>3.27 — блокировка до 30 дней теперь при повторном уходе с должности по необъективным причинам.</li></ul></div>
+<div class="upd rv"><h3>21.05.2025 — Пост #7 (Sander_Kligan)</h3><ul><li>3.23 — помощь игрокам переформулирована: она вправе оказываться в проблемах, которые игроки не могут устранить самостоятельно, и только без получения игроком преимущества.</li></ul></div>
+<div class="upd rv"><h3>20.10.2025 — Пост #8 (Sander_Kligan)</h3><ul><li>3.33 — вместо запрета на YouTube-каналы введена процедура: обращение к главному администратору и специальный инструктаж; несогласованный контент может повлечь снятие с должности. Действует с 21.10.2025 12:00.</li></ul></div>
+<div class="upd rv"><h3>29.01.2026 — Пост #9 (Myron_Capone)</h3><ul><li>3.24 — время для казино и контейнеров изменено: было с 22:00 до 5:00, стало с 20:00 до 8:00.</li><li>3.25 — добавлено исключение: выполнение заданий BLACK PASS по согласованию с ГА.</li><li>4.01 — твинк разрешён всем администраторам по согласованию с ГА и при выполнении норматива (раньше — только с должности «администратор» и выше).</li><li>Добавлен пункт 3.34 — использование личного транспорта для патрулирования.</li></ul></div>
+<div class="upd rv"><h3>03.04.2026 (ред. 11.09.2026) — Пост #10 (Myron_Capone)</h3><ul><li>4.04 — из примечания удалён пример про «выдачу наказания с основного аккаунта».</li><li>3.21 — добавлен пункт об обязанности модерировать жалобы на форуме в должности куратора форума.</li></ul></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Сайт-справочник собран по официальным темам форума Black Russia: <b>«Общие правила серверов»</b> и <b>«Правила и обязанности администрации»</b> (авторы — руководство администрации проекта, в т.ч. Sander_Kligan и Myron_Capone). Полная актуальная версия всегда доступна на форуме проекта.</p>
+  <p style="margin-top:8px">Справочный материал. При спорных ситуациях приоритет имеют правила и решения администрации проекта.</p>
+</div></footer>
+<script>
+(function(){
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.rule, div.term'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var total = cards.length;
+  function norm(s){ return s.toLowerCase(); }
+  function filter(){
+    var v = norm((q.value||'').trim());
+    var found = 0;
+    if(!v){ cards.forEach(function(c){c.classList.remove('hidden');}); secs.forEach(function(s){s.classList.remove('hidden');}); cnt.textContent=''; return; }
+    cards.forEach(function(c){
+      var hit = norm(c.textContent).indexOf(v) !== -1;
+      c.classList.toggle('hidden', !hit);
+      if(hit) found++;
+    });
+    secs.forEach(function(s){
+      var inner = Array.prototype.slice.call(s.querySelectorAll('article.rule, div.term'));
+      var any = inner.some(function(c){return !c.classList.contains('hidden');});
+      s.classList.toggle('hidden', !any);
+    });
+    cnt.textContent = found ? String(found) : '—';
+  }
+  q.addEventListener('input', filter);
+  // reveal on scroll
+  var io = null;
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }); }, {threshold:0.06});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); });
+  }
+})();
+</script></body></html>
